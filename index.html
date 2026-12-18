@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขอตังหน่อยเพื่อน 💸</title>
+
+<style>
+* {box-sizing:border-box;}
+
+body {
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:sans-serif;
+ background:linear-gradient(135deg,#ffe0ec,#fce4ff,#fff0f5);
+ color:#96516d;
+}
+
+.card {
+ width:90%;
+ max-width:430px;
+ padding:35px 22px;
+ background:white;
+ border-radius:30px;
+ text-align:center;
+ box-shadow:0 10px 35px #d88eae55;
+}
+
+h1 {color:#d16e9b;}
+
+p {line-height:2;}
+
+.emoji {font-size:65px;}
+
+button {
+ border:none;
+ padding:14px 20px;
+ margin:7px;
+ border-radius:25px;
+ background:#e995b5;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button:hover {
+ background:#cf7096;
+ transform:scale(1.05);
+}
+
+.hidden {display:none;}
+
+.credit {
+ margin-top:25px;
+ color:#d69bb2;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="home">
+ <div class="emoji">🐷💰</div>
+ <h1>ประกาศจากผู้ขี้งก</h1>
+
+ <p>
+ เรียนเพื่อนที่เคารพรัก<br>
+ ขณะนี้เราประสบปัญหาทางการเงินเนื่องจากงกเกินไป<br>
+ จึงมีเรื่องอยากขอความช่วยเหลือ
+ </p>
+
+ <button onclick="next()">กดเพื่ออ่านต่อ 🤲</button>
+</div>
+
+<div id="money" class="hidden">
+ <div class="emoji">🥺</div>
+ <h1>ช่วยเราหน่อยได้ไหม</h1>
+
+ <p>
+ โอนตังมาหน่อยจิ<br>
+ เราต้องการเงินเป็นอย่างมาก<br><br>
+ <b>เลือกจำนวนเงินที่อยากมอบให้เราเลย!</b>
+ </p>
+
+ <button onclick="prank()">20 บาท</button>
+ <button onclick="prank()">50 บาท</button>
+ <button onclick="prank()">100 บาท</button>
+ <button onclick="prank()">ไม่ให้หรอก 😝</button>
+</div>
+
+<div id="prank" class="hidden">
+ <div class="emoji">😝🤪</div>
+ <h1>หยอกจ้าาาา!!</h1>
+
+ <p>
+ แบร่ๆๆๆๆๆๆๆๆๆ<br>
+ คิดว่าจะเสียเงินจริงเหรอ 555555<br><br>
+ เราไม่ได้จะขอตังหรอก<br>
+ แค่อยากรู้ว่าเพื่อนจะกดอันไหน<br><br>
+ <b>โดนหลอกแล้วหนึ่งงงง 🤣💗</b>
+ </p>
+
+ <button onclick="again()">โดนหลอกอีกทีไหม?</button>
+</div>
+
+<div class="credit">
+ CREATED BY WISSUTA_GAM ♡
+</div>
+
+</div>
+
+<script>
+function next(){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('money').classList.remove('hidden');
+}
+
+function prank(){
+ document.getElementById('money').classList.add('hidden');
+ document.getElementById('prank').classList.remove('hidden');
+}
+
+function again(){
+ document.getElementById('prank').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
