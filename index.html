@@ -1,63 +1,109 @@
+from IPython.display import HTML, display
 
+html = r"""
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ขอตังหน่อยเพื่อน 💸</title>
+<title>A Little Message for Lookpeach ♡</title>
 
 <style>
-* {box-sizing:border-box;}
+* {
+  box-sizing: border-box;
+}
 
 body {
- margin:0;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- font-family:sans-serif;
- background:linear-gradient(135deg,#ffe0ec,#fce4ff,#fff0f5);
- color:#96516d;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ffe1ed,#fff4f7,#fbd8e8);
+  font-family: sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #98516e;
 }
 
 .card {
- width:90%;
- max-width:430px;
- padding:35px 22px;
- background:white;
- border-radius:30px;
- text-align:center;
- box-shadow:0 10px 35px #d88eae55;
+  background: rgba(255,255,255,.91);
+  width: 90%;
+  max-width: 440px;
+  padding: 35px 25px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 12px 40px #d88eae55;
+  position: relative;
+  z-index: 2;
+  animation: appear 1s ease;
 }
 
-h1 {color:#d16e9b;}
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
 
-p {line-height:2;}
+.top {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d58ba8;
+}
 
-.emoji {font-size:65px;}
+.heart {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+h1 {
+  color: #c36d91;
+  font-size: 27px;
+}
+
+p {
+  line-height: 2;
+  font-size: 15px;
+}
 
 button {
- border:none;
- padding:14px 20px;
- margin:7px;
- border-radius:25px;
- background:#e995b5;
- color:white;
- font-size:16px;
- cursor:pointer;
+  border: none;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: #e99ab8;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+  transition: .3s;
 }
 
 button:hover {
- background:#cf7096;
- transform:scale(1.05);
+  background: #d879a0;
+  transform: scale(1.05);
 }
 
-.hidden {display:none;}
+.hidden {
+  display: none;
+}
 
 .credit {
- margin-top:25px;
- color:#d69bb2;
- font-size:11px;
- letter-spacing:2px;
+  margin-top: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d69bb2;
+}
+
+.floating {
+  position: absolute;
+  bottom: -30px;
+  color: #e99ab8;
+  animation: float 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+  }
 }
 
 </style>
@@ -67,72 +113,110 @@ button:hover {
 
 <div class="card">
 
-<div id="home">
- <div class="emoji">🐷💰</div>
- <h1>ประกาศจากผู้ขี้งก</h1>
+  <!-- หน้าแรก -->
+  <div id="first">
+    <div class="top">A LITTLE MESSAGE FOR YOU</div>
+    <div class="heart">💌</div>
+    <h1>ถึงลูกพีช ♡</h1>
+    <p>มีอะไรเล็ก ๆ น้อย ๆ อยากบอก</p>
+    <button onclick="openMessage()">
+      เปิดอ่านข้อความ ♡
+    </button>
+  </div>
 
- <p>
- เรียนเพื่อนที่เคารพรัก<br>
- ขณะนี้เราประสบปัญหาทางการเงินเนื่องจากงกเกินไป<br>
- จึงมีเรื่องอยากขอความช่วยเหลือ
- </p>
+  <!-- หน้าข้อความ -->
+  <div id="message" class="hidden">
+    <div class="heart">🧸</div>
+    <h1>ลูกพีชรู้มั้ย</h1>
 
- <button onclick="next()">กดเพื่ออ่านต่อ 🤲</button>
-</div>
+    <p>
+      จริง ๆ เราก็ยังคิดถึงลูกพีชอยู่นะ<br>
+      คิดถึงเรื่องราวของวันเก่า ๆ<br>
+      คิดถึงช่วงเวลาที่เราเคยอยู่ด้วยกันทุกครั้ง เราเลยสร้างเว็บนี้ขึ้นมา<br><br>
 
-<div id="money" class="hidden">
- <div class="emoji">🥺</div>
- <h1>ช่วยเราหน่อยได้ไหม</h1>
+      ไม่รู้ว่าตอนนี้ลูกพีชรู้สึกหรือคิดยังไง<br>
+      แต่ถ้าเป็นไปได้<br>
+      เราก็อยากกลับมาคุยกันดี ๆ อีกครั้ง<br><br>
 
- <p>
- โอนตังมาหน่อยจิ<br>
- เราต้องการเงินเป็นอย่างมาก<br><br>
- <b>เลือกจำนวนเงินที่อยากมอบให้เราเลย!</b>
- </p>
+      ไม่รู้ว่าจะยังมีโอกาสไหม<br>
+      แต่เราอยากลองเริ่มต้นกันใหม่อีกสักครั้งนะ ♡
+    </p>
 
- <button onclick="prank()">20 บาท</button>
- <button onclick="prank()">50 บาท</button>
- <button onclick="prank()">100 บาท</button>
- <button onclick="prank()">ไม่ให้หรอก 😝</button>
-</div>
+    <h3>กลับมาดีกันไหมลูกพีช?</h3>
 
-<div id="prank" class="hidden">
- <div class="emoji">😝🤪</div>
- <h1>หยอกจ้าาาา!!</h1>
+    <button onclick="answer('yes')">
+      ลองดูก็ได้ 💗
+    </button>
 
- <p>
- แบร่ๆๆๆๆๆๆๆๆๆ<br>
- คิดว่าจะเสียเงินจริงเหรอ 555555<br><br>
- เราไม่ได้จะขอตังหรอก<br>
- แค่อยากรู้ว่าเพื่อนจะกดอันไหน<br><br>
- <b>โดนหลอกแล้วหนึ่งงงง 🤣💗</b>
- </p>
+    <button onclick="answer('no')">
+      ไม่เอา
+    </button>
+  </div>
 
- <button onclick="again()">โดนหลอกอีกทีไหม?</button>
-</div>
+  <!-- หน้าสุดท้าย -->
+  <div id="result" class="hidden">
+    <div class="heart">💗</div>
+    <h1 id="resultTitle"></h1>
+    <p id="resultText"></p>
+    <p>
+      ไม่ว่าจะตอบว่ายังไง<br>
+      เราก็ดีใจที่ได้บอกความรู้สึกนี้ออกไปนะ
+    </p>
+    <div class="heart">♡</div>
+  </div>
 
-<div class="credit">
- CREATED BY WISSUTA_GAM ♡
-</div>
+  <div class="credit">
+    CREATED BY WISSUTA_GAM ♡
+  </div>
 
 </div>
 
 <script>
-function next(){
- document.getElementById('home').classList.add('hidden');
- document.getElementById('money').classList.remove('hidden');
+
+function openMessage() {
+  document.getElementById('first').classList.add('hidden');
+  document.getElementById('message').classList.remove('hidden');
 }
 
-function prank(){
- document.getElementById('money').classList.add('hidden');
- document.getElementById('prank').classList.remove('hidden');
+function answer(choice) {
+  document.getElementById('message').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+
+  if(choice === 'yes') {
+    document.getElementById('resultTitle').innerText =
+      'ดีใจจังเลย 💗';
+
+    document.getElementById('resultText').innerText =
+      'งั้นเราค่อย ๆ กลับมาเรียนรู้กันใหม่นะลูกพีช';
+  }
+
+  else {
+    document.getElementById('resultTitle').innerText =
+      'ไม่เป็นไรเลย ♡';
+
+    document.getElementById('resultText').innerText =
+      'ขอบคุณที่อ่านข้อความของเรานะ เราเคารพความรู้สึกของลูกพีชเสมอ';
+  }
 }
 
-function again(){
- document.getElementById('prank').classList.add('hidden');
- document.getElementById('home').classList.remove('hidden');
+// หัวใจลอยตกแต่ง
+for(let i=0;i<20;i++){
+  let h=document.createElement('div');
+
+  h.className='floating';
+  h.innerHTML='♡';
+
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDelay=Math.random()*9+'s';
+  h.style.fontSize=(15+Math.random()*25)+'px';
+
+  document.body.appendChild(h);
 }
+
 </script>
 
 </body>
 </html>
+"""
+
+display(HTML(html))
